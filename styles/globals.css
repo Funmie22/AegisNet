@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(99,102,241,0.08), transparent), linear-gradient(180deg,#0b1220 0%, #07101a 100%);
+  color: #e6eef8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.risk-low { background: linear-gradient(90deg,#064e3b,#065f46); }
+.risk-medium { background: linear-gradient(90deg,#92400e,#b45309); }
+.risk-critical { background: linear-gradient(90deg,#7f1d1d,#991b1b); }
+
+.badge {
+  display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:9999px;font-weight:600;font-size:13px
+}
+
+/* Micro-animations and cards */
+.card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:12px; border:1px solid rgba(255,255,255,0.03); }
+.item { transition: transform 220ms ease, opacity 220ms ease; transform: translateY(0); opacity: 1 }
+.item-enter { transform: translateY(-6px); opacity: 0 }
+
+.live-dot { width:10px; height:10px; border-radius:9999px; background:linear-gradient(90deg,#34d399,#10b981); box-shadow:0 0 10px rgba(16,185,129,0.25); display:inline-block }
+
+.timestamp { color: #94a3b8; font-size:12px }
+
+/* Dashboard specific */
+.app-shell { background-image: radial-gradient(600px 300px at 80% 10%, rgba(99,102,241,0.035), transparent); }
+
+.nav-item { display:block; padding:10px 12px; border-radius:10px; color:inherit; font-weight:600; }
+.nav-item:hover { background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color: #fff }
+.nav-item.active { background: linear-gradient(90deg, rgba(124,58,237,0.12), rgba(59,130,246,0.06)); color: #fff }
+
+.bg-card-border { background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01)); }
+
+/* Top header */
+.header-hero { background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.006)); border-radius:16px; padding:18px; border:1px solid rgba(255,255,255,0.03) }
+
+/* Small utility tweaks for panels */
+.panel-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px }
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  .panel-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .app-shell { flex-direction: column; }
+  main { padding: 12px; }
+  .panel-grid { grid-template-columns: 1fr; }
+  .header-hero { padding: 12px; border-radius: 12px }
+  .nav-item { padding: 10px 8px; }
+  aside { display: none; }
+  .mobile-aside { display: flex; }
+}
+
+/* Ensure mobile overlay looks clean */
+.mobile-aside .w-72 { max-width: 280px }
+.mobile-aside { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+/* Badges */
+.pill { padding:6px 12px; border-radius:9999px; font-weight:700; font-size:13px }
+
+.severity-critical { background: linear-gradient(90deg,#7f1d1d,#991b1b); color:white }
+.severity-medium { background: linear-gradient(90deg,#b45309,#92400e); color:white }
+.severity-low { background: linear-gradient(90deg,#065f46,#064e3b); color:white }
+
+
